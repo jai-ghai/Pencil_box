@@ -1,5 +1,6 @@
 import { cacheLife } from "next/cache";
 import { connectDb } from "./db";
+import { applyProductCorrections } from "./apply-product-corrections";
 import { ensureRegisterCovers } from "./register-covers";
 import { mergeSamePriceOnce } from "./same-price-merge";
 import { buildStoreCatalog, type StoreCatalog } from "./store";
@@ -21,6 +22,9 @@ export async function liveCatalog(): Promise<StoreCatalog | null> {
     await ensureRegisterCovers().catch((error) => {
       console.error("Register covers skipped:", error instanceof Error ? error.message : "unknown");
     });
+    await applyProductCorrections().catch((error) => {
+      console.error("Product photo check skipped:", error instanceof Error ? error.message : "unknown");
+    });
     return await buildStoreCatalog();
   } catch {
     return null;
@@ -40,6 +44,9 @@ export async function cachedCatalog(): Promise<StoreCatalog | null> {
     });
     await ensureRegisterCovers().catch((error) => {
       console.error("Register covers skipped:", error instanceof Error ? error.message : "unknown");
+    });
+    await applyProductCorrections().catch((error) => {
+      console.error("Product photo check skipped:", error instanceof Error ? error.message : "unknown");
     });
     return await buildStoreCatalog();
   } catch {

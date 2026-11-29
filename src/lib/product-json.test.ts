@@ -23,4 +23,11 @@ describe("product page seo", () => {
     expect(data).not.toHaveProperty("brand");
     expect(data.offers).toMatchObject({ priceCurrency: "INR", price: "20", availability: "https://schema.org/InStock" });
   });
+
+  it("puts a price on a product that has more than one price", () => {
+    const row = product("Colour Pencils", "", 1000);
+    row.variants.push({ ...row.variants[0], id: "v2", price: 2000 });
+    const data = productJsonLd(row);
+    expect(data.offers).toMatchObject({ price: "10", lowPrice: "10", highPrice: "20", priceCurrency: "INR" });
+  });
 });

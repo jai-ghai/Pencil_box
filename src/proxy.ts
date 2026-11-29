@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
+import { SLUG_REDIRECTS } from "@/lib/product-corrections";
 import { activeProductExists, retiredProductSlug, shelfExists } from "@/lib/retired-product";
 
 const NOT_FOUND_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Page not found</title></head><body><h1>Page not found</h1><p>That address is not on Pencil Box.</p></body></html>`;
@@ -16,6 +17,8 @@ async function publicCatalogGate(req: NextRequest) {
   try {
     if (product) {
       const slug = decodeURIComponent(product[1]);
+      const moved = SLUG_REDIRECTS[slug];
+      if (moved) return NextResponse.redirect(new URL(`/p/${moved}`, req.url), 301);
       const live = await activeProductExists(slug);
       if (live === true || live === null) return NextResponse.next();
       const next = await retiredProductSlug(slug);
