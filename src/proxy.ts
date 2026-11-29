@@ -17,10 +17,10 @@ async function publicCatalogGate(req: NextRequest) {
   try {
     if (product) {
       const slug = decodeURIComponent(product[1]);
-      const moved = SLUG_REDIRECTS[slug];
-      if (moved) return NextResponse.redirect(new URL(`/p/${moved}`, req.url), 301);
       const live = await activeProductExists(slug);
       if (live === true || live === null) return NextResponse.next();
+      const moved = SLUG_REDIRECTS[slug];
+      if (moved) return NextResponse.redirect(new URL(`/p/${moved}`, req.url), 301);
       const next = await retiredProductSlug(slug);
       if (next) return NextResponse.redirect(new URL(`/p/${next}`, req.url), 301);
       return notFound();

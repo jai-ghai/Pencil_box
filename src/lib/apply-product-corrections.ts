@@ -2,7 +2,7 @@ import { syncSearchText } from "./catalog";
 import { Product, Setting, Variant } from "./models";
 import { PRODUCT_CORRECTIONS } from "./product-corrections";
 
-const FLAG = "catalog.productCorrections.2026-11-29";
+const FLAG = "catalog.productCorrections.2026-11-29b";
 const BACKUP = "catalog.productsBackup.2026-11-29";
 
 /**
@@ -40,8 +40,9 @@ export async function applyProductCorrections(): Promise<{ done: boolean }> {
       set.imageGeneric = false;
     }
     if (row.newSlug) {
-      const taken = await Product.findOne({ slug: row.newSlug, _id: { $ne: product._id } }, "_id").lean();
-      if (taken) continue;
+      const taken = await Product.findOne({ slug: row.newSlug, _id: { $ne: product._id } }, "active").lean();
+      if (taken && taken.active !== false) continue;
+      if (taken) await Product.updateOne({ _id: taken._id }, { $set: { slug: `${row.newSlug}-retired` } });
       set.slug = row.newSlug;
     }
     await Product.updateOne({ _id: product._id }, { $set: set });
