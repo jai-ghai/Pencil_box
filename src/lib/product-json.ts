@@ -39,6 +39,7 @@ export function productJsonLd(p: StoreProduct) {
     : {
         "@type": "AggregateOffer",
         priceCurrency: "INR",
+        price: inrAmount(seo.low),
         lowPrice: inrAmount(seo.low),
         highPrice: inrAmount(seo.high),
         offerCount: p.variants.length,
