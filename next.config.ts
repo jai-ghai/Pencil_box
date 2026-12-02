@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
   images: {
     // Cap the srcset so a phone does not download a 1920px+ product photo.
     // The wordmark uses imageSizes (128/256), which this list does not change.
-    deviceSizes: [640, 750, 828, 1080, 1200],
+    deviceSizes: [640, 828, 1200],
     remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com", pathname: "/**" }],
   },
   cacheComponents: true,
