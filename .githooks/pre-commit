@@ -1,0 +1,22 @@
+#!/bin/sh
+# Refuse a commit that is not Jai's. Environment author wins over git config,
+# so this still catches an agent that commits as someone else when hooks run.
+ident=$(git var GIT_AUTHOR_IDENT 2>/dev/null || true)
+committer=$(git var GIT_COMMITTER_IDENT 2>/dev/null || true)
+case "$ident" in
+  "jai ghai <jaighai8@gmail.com> "*) ;;
+  *)
+    echo "Commit author must be jai ghai <jaighai8@gmail.com>." >&2
+    echo "Got author: $ident" >&2
+    exit 1
+    ;;
+esac
+case "$committer" in
+  "jai ghai <jaighai8@gmail.com> "*) ;;
+  *)
+    echo "Committer must be jai ghai <jaighai8@gmail.com>." >&2
+    echo "Got committer: $committer" >&2
+    exit 1
+    ;;
+esac
+exit 0

@@ -1,0 +1,17 @@
+#!/bin/sh
+# Drop every Co-authored-by trailer. This repo has one author.
+msg_file=$1
+[ -f "$msg_file" ] || exit 0
+tmp=$(mktemp)
+grep -vi '^Co-authored-by:' "$msg_file" > "$tmp" || true
+awk '
+  { lines[NR] = $0 }
+  END {
+    n = NR
+    while (n > 0 && lines[n] ~ /^[[:space:]]*$/) n--
+    for (i = 1; i <= n; i++) print lines[i]
+    if (n > 0) print ""
+  }
+' "$tmp" > "$msg_file"
+rm -f "$tmp"
+exit 0

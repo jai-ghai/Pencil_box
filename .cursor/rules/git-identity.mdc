@@ -1,0 +1,19 @@
+---
+description: Commits in this repo must be authored only as Jai
+alwaysApply: true
+---
+
+# Git identity
+
+Author and committer for every commit must be exactly `jai ghai <jaighai8@gmail.com>`.
+
+Set these for the commit command:
+
+```
+GIT_AUTHOR_NAME=jai ghai
+GIT_AUTHOR_EMAIL=jaighai8@gmail.com
+GIT_COMMITTER_NAME=jai ghai
+GIT_COMMITTER_EMAIL=jaighai8@gmail.com
+```
+
+Do not add a `Co-authored-by` trailer. Do not use Cursor Agent or cursor[bot] as the author or committer. If a hook adds a trailer, remove it before the commit is finished.

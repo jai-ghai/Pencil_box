@@ -7,3 +7,14 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Git author
+
+Every commit in this repo is authored and committed only as `jai ghai <jaighai8@gmail.com>`.
+
+Before creating a commit:
+
+- Export `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, and `GIT_COMMITTER_EMAIL` to that name and email. Do not rely on a machine-wide git config.
+- Run `git config core.hooksPath .githooks` in this clone once, so the repo hooks strip `Co-authored-by` lines and reject any other author.
+- Do not add `Co-authored-by` trailers. Do not commit as Cursor Agent, cursor[bot], or any other identity.
+- Pass `--no-verify` only when a hook is broken. Never use it to bypass the author check.
