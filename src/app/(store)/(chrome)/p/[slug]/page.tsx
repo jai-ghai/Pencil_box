@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
+import { preload } from "react-dom";
 import { WishButton } from "@/components/desktop-actions";
 import { ProductBuy } from "@/components/product-buy";
 import { ProductGallery } from "@/components/product-gallery";
 import { cleanItemName, groupSameProducts } from "@/lib/browse";
+import { cloudinarySquare, PRODUCT_LCP_WIDTH } from "@/lib/images";
 import { breadcrumbJsonLd, productJsonLd, productSeo, productsInCollection } from "@/lib/product-json";
 import { cachedCatalog } from "@/lib/public-catalog";
 import { retiredProductSlug } from "@/lib/retired-product";
@@ -47,6 +49,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   ];
   const related = groupSameProducts(productsInCollection(catalog, top?.name_en ?? "").filter((p) => p.id !== product.id)).filter((p) => p.slug).slice(0, 4);
   const photos = product.images.length ? product.images : product.image ? [product.image] : [];
+  const photo = photos[0];
+  // A bare URL (no srcset) is what React puts on the Link response header, so the
+  // phone starts this file when the headers arrive, in parallel with the HTML.
+  if (photo) preload(cloudinarySquare(photo, PRODUCT_LCP_WIDTH), { as: "image", fetchPriority: "high" });
   return (
     <article className="py-3">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(productJsonLd(product)) }} />
