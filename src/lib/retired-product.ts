@@ -21,10 +21,20 @@ export async function retiredProductSlug(slug: string): Promise<string | null> {
 
 /** True when this slug is a live product. Missing database means do not block the page. */
 export async function activeProductExists(slug: string): Promise<boolean | null> {
-  if (!process.env.MONGODB_URI || process.env.NEXT_PHASE === "phase-production-build") return null;
+  const found = await liveProductPhoto(slug);
+  return found.live;
+}
+
+/**
+ * One lookup for the shop gate: whether the product is live, and its first photo.
+ * `live: null` means the database was not asked (build, or no connection).
+ */
+export async function liveProductPhoto(slug: string): Promise<{ live: boolean | null; image: string }> {
+  if (!process.env.MONGODB_URI || process.env.NEXT_PHASE === "phase-production-build") return { live: null, image: "" };
   await connectDb();
-  const row = await Product.findOne({ slug, active: { $ne: false } }, "_id").lean();
-  return !!row;
+  const row = await Product.findOne({ slug, active: { $ne: false } }, { images: 1 }).lean<{ images?: string[] }>();
+  if (!row) return { live: false, image: "" };
+  return { live: true, image: row.images?.find(Boolean) ?? "" };
 }
 
 /** True when /c/<slug> is a shelf the shop knows. */

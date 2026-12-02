@@ -1,7 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/auth";
 import { SLUG_REDIRECTS } from "@/lib/product-corrections";
-import { activeProductExists, retiredProductSlug, shelfExists } from "@/lib/retired-product";
+import { cloudinarySquare, PRODUCT_LCP_WIDTH } from "@/lib/images";
+import { liveProductPhoto, retiredProductSlug, shelfExists } from "@/lib/retired-product";
 
 const NOT_FOUND_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Page not found</title></head><body><h1>Page not found</h1><p>That address is not on Pencil Box.</p></body></html>`;
 
@@ -17,8 +18,16 @@ async function publicCatalogGate(req: NextRequest) {
   try {
     if (product) {
       const slug = decodeURIComponent(product[1]);
-      const live = await activeProductExists(slug);
-      if (live === true || live === null) return NextResponse.next();
+      const found = await liveProductPhoto(slug);
+      if (found.live === true || found.live === null) {
+        const res = NextResponse.next();
+        // Sent with the status line, so the phone can fetch the photo while the HTML is still arriving.
+        if (found.image) {
+          const href = cloudinarySquare(found.image, PRODUCT_LCP_WIDTH);
+          res.headers.append("Link", `<${href}>; rel=preload; as="image"; fetchpriority=high`);
+        }
+        return res;
+      }
       const moved = SLUG_REDIRECTS[slug];
       if (moved) return NextResponse.redirect(new URL(`/p/${moved}`, req.url), 301);
       const next = await retiredProductSlug(slug);
