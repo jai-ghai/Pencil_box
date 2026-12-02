@@ -34,6 +34,10 @@ jobs:
           fi
           git cat-file -e "$BEFORE_SHA^{commit}" 2>/dev/null || git fetch origin "$BEFORE_SHA"
           if ! git merge-base --is-ancestor "$BEFORE_SHA" HEAD; then
+            if git merge-base --is-ancestor HEAD "$BEFORE_SHA"; then
+              echo "Rewound main onto commits that are already Jai's."
+              exit 0
+            fi
             echo "::error::This push is not a fast-forward, so it was not rewritten."
             exit 1
           fi
