@@ -325,6 +325,10 @@ textarea:focus-visible {
 .pb-photo img.is-ready {
   opacity: 1;
 }
+.pb-photo img.pb-lcp {
+  opacity: 1;
+  transition: none;
+}
 @keyframes pb-shimmer {
   0% { background-position: 100% 0; }
   100% { background-position: 0 0; }
