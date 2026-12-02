@@ -31,6 +31,13 @@ export function cloudinarySrcSet(url: string, widths: number[] = [200, 400, 800,
  */
 export const PRODUCT_IMAGE_SIZES = "(max-width: 640px) 100vw, 480px";
 
+/**
+ * Width a phone actually picks from the srcset (about 100vw at 2x).
+ * Preload this exact file in the response headers so it starts with the fonts,
+ * not after the rest of the HTML arrives.
+ */
+export const PRODUCT_LCP_WIDTH = 828;
+
 /** next/image loader. The browser asks for a width; Cloudinary picks format and quality. */
 export function cloudinaryLoader({ src, width }: { src: string; width: number; quality?: number }): string {
   return cloudinarySquare(src, width);

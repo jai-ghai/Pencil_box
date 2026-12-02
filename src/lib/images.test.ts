@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cloudinaryBlur, cloudinaryLoader, cloudinarySquare, cloudinarySrcSet } from "./images";
+import { cloudinaryBlur, cloudinaryLoader, cloudinarySquare, cloudinarySrcSet, PRODUCT_LCP_WIDTH } from "./images";
 
 describe("cloudinary square", () => {
   it("pads a cloudinary photo onto a white square", () => {
@@ -28,5 +28,7 @@ describe("cloudinary square", () => {
       "https://res.cloudinary.com/demo/image/upload/e_trim:8,c_pad,b_auto,ar_1:1,w_640,e_improve,f_auto,q_auto/v1/pencilbox/a.jpg",
     );
     expect(cloudinaryLoader({ src: "/category/pencil.svg", width: 640 })).toBe("/category/pencil.svg");
+    expect(cloudinaryLoader({ src: url, width: PRODUCT_LCP_WIDTH })).toContain(`w_${PRODUCT_LCP_WIDTH}`);
+    expect(cloudinaryLoader({ src: url, width: PRODUCT_LCP_WIDTH })).toContain("f_auto,q_auto");
   });
 });
