@@ -23,3 +23,15 @@ export function cloudinarySrcSet(url: string, widths: number[] = [200, 400, 800,
   if (!isCloudinary(url)) return undefined;
   return widths.map((w) => `${cloudinarySquare(url, w)} ${w}w`).join(", ");
 }
+
+/**
+ * Slot for the main product photo: full width of the padded card on a phone,
+ * and the left column (about 480px) from the sm breakpoint up.
+ * The `100vw` token is what next/image uses to build the width srcset.
+ */
+export const PRODUCT_IMAGE_SIZES = "(max-width: 640px) 100vw, 480px";
+
+/** next/image loader. The browser asks for a width; Cloudinary picks format and quality. */
+export function cloudinaryLoader({ src, width }: { src: string; width: number; quality?: number }): string {
+  return cloudinarySquare(src, width);
+}

@@ -17,7 +17,7 @@ export function DesktopChrome() {
       <div className="mx-auto flex h-[84px] max-w-[1440px] items-center gap-6 px-6">
         <Link href="/" className="flex shrink-0 items-center gap-2.5 no-underline">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icons/icon-192.png" alt="" width={48} height={48} className="h-12 w-12 rounded-[12px]" />
+          <img src="/icons/icon-192.png" alt="" width={48} height={48} loading="lazy" fetchPriority="low" decoding="async" className="h-12 w-12 rounded-[12px]" />
           <span>
             <span className="block text-[22px] font-extrabold leading-none tracking-tight text-[#153a7a]">Pencil Box</span>
             <span className="mt-1 block text-[11px] font-bold uppercase tracking-[0.14em] text-[#b8860b]">Stationery</span>
